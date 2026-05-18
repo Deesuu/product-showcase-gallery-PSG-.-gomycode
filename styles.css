@@ -1,0 +1,275 @@
+/* File: styles.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Light theme (default) */
+:root {
+    --bg-gradient-start: #f4f7fc;
+    --bg-gradient-end: #e2eaf1;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --text-primary: #1a2c3e;
+    --text-secondary: #2c4b6e;
+    --price-color: #0f6e3f;
+    --btn-bg: #1e2f3f;
+    --btn-hover: #2c4f6e;
+    --card-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    --border-light: rgba(0, 0, 0, 0.05);
+    --tag-bg: #eef2f8;
+    --footer-text: #4a627a;
+}
+
+/* Dark theme */
+body.dark {
+    --bg-gradient-start: #0b1620;
+    --bg-gradient-end: #111c2a;
+    --card-bg: #1e2a36e6;
+    --text-primary: #f0f3f8;
+    --text-secondary: #cbdbe0;
+    --price-color: #7ee0a5;
+    --btn-bg: #2c3f4f;
+    --btn-hover: #3e5a70;
+    --card-shadow: 0 20px 30px -8px rgba(0, 0, 0, 0.6);
+    --border-light: rgba(255, 255, 255, 0.08);
+    --tag-bg: #2a3a48;
+    --footer-text: #8fa0b5;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.5rem;
+}
+
+/* main container */
+.gallery-container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* header + theme toggle row */
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    gap: 1.2rem;
+}
+
+.title-section h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(125deg, var(--text-primary), #3d7ea6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.3px;
+}
+
+.title-section p {
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+}
+
+/* toggle button (elegant) */
+.theme-toggle {
+    background: var(--card-bg);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--border-light);
+    border-radius: 60px;
+    padding: 0.5rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.theme-toggle:hover {
+    transform: scale(0.97);
+    background: var(--tag-bg);
+}
+
+.theme-toggle i {
+    font-size: 1.2rem;
+}
+
+/* product grid */
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* 3 cards using flex basis */
+.product-card {
+    flex: 1;
+    min-width: 260px;
+    max-width: 320px;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    border: 1px solid var(--border-light);
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fadeInUp 0.6s forwards;
+}
+
+/* staggered delay for fade-in animation */
+.product-card:nth-child(1) { animation-delay: 0.1s; }
+.product-card:nth-child(2) { animation-delay: 0.25s; }
+.product-card:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* hover effect: lift + scale + stronger shadow */
+.product-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 30px 40px -16px rgba(0, 0, 0, 0.25);
+}
+
+/* image area */
+.card-img {
+    height: 210px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 0.8rem;
+}
+
+.badge {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    padding: 0.25rem 0.8rem;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+/* card content */
+.card-content {
+    padding: 1.5rem 1.2rem 1.6rem;
+}
+
+.product-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+}
+
+.product-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin: 0.5rem 0 1rem;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.6rem;
+}
+
+.price {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--price-color);
+}
+
+.btn-card {
+    background: var(--btn-bg);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+}
+
+.btn-card:hover {
+    background: var(--btn-hover);
+    transform: scale(0.96);
+    gap: 10px;
+}
+
+/* footer subtle line */
+.gallery-footer {
+    text-align: center;
+    margin-top: 3.5rem;
+    color: var(--footer-text);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border-light);
+    padding-top: 1.8rem;
+    opacity: 0.8;
+}
+
+.gallery-footer i {
+    margin-right: 5px;
+}
+
+/* responsiveness */
+@media (max-width: 850px) {
+    .product-grid {
+        gap: 1.5rem;
+    }
+    .gallery-header {
+        justify-content: center;
+        text-align: center;
+    }
+    .title-section h1 {
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 550px) {
+    .product-card {
+        max-width: 100%;
+    }
+    .card-img {
+        height: 180px;
+    }
+    .price {
+        font-size: 1.3rem;
+    }
+}
